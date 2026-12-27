@@ -4,7 +4,7 @@ This repository is **epidle_db**, the official database used by Epidle.
 
 It has been made public to allow contributions and help improve the database.
 
-The Epidle API is automatically updated with this repository, so your contributions will be reflected on the website.
+Every night at midnight (Paris time), Epidle loads the latest version of this repository, so your contributions will be reflected on the website the next day.
 
 Feel free to contribute by adding new projects, pool days, coding style errors, coding style error codes, project codes, or any other content that could make Epidle better.
 
@@ -17,4 +17,5 @@ To contribute to this repository:
 - **Run `main.py`** and verify that there are no warnings and everything works correctly
     - It is the same code that Epidle uses behind the scenes to load the database
     - Make sure all your data is properly formatted and loads without errors
+    - Pull Requests are checked the same way, and nothing is published if there is a warning
 

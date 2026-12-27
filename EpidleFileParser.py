@@ -40,7 +40,7 @@ class FileSystemConnector:
         projects = []
         required_fields = ["name", "emoji", "semester"]
 
-        for module_dir in self.projects_path.iterdir():
+        for module_dir in sorted(self.projects_path.iterdir()):
             if not module_dir.is_dir():
                 continue
             
@@ -54,7 +54,7 @@ class FileSystemConnector:
             else:
                 print(f"Warning: Could not load projects of {module_name} as DESC.md (module name), is missing")
                 continue
-            for project_dir in module_dir.iterdir():
+            for project_dir in sorted(module_dir.iterdir()):
                 if not project_dir.is_dir():
                     continue
                 object_file = project_dir / "object.json"
@@ -85,10 +85,10 @@ class FileSystemConnector:
             'C++': 3
         }
 
-        for module_dir in self.pool_path.iterdir():
+        for module_dir in sorted(self.pool_path.iterdir()):
             if not module_dir.is_dir():
                 continue
-            for day_dir in module_dir.iterdir():
+            for day_dir in sorted(module_dir.iterdir()):
                 if not day_dir.is_dir():
                     continue
                 object_file = day_dir / "object.json"
@@ -112,10 +112,10 @@ class FileSystemConnector:
         function_id = 1
         required_fields = ["name", "prototype", "description", "task_number"]
 
-        for module_dir in self.pool_path.iterdir():
+        for module_dir in sorted(self.pool_path.iterdir()):
             if not module_dir.is_dir():
                 continue
-            for day_dir in module_dir.iterdir():
+            for day_dir in sorted(module_dir.iterdir()):
                 if not day_dir.is_dir():
                     continue
                 object_file = day_dir / "object.json"
@@ -143,7 +143,7 @@ class FileSystemConnector:
         errors = []
         required_fields = ["name", "description", "type"]
 
-        for category_dir in self.coding_style_path.iterdir():
+        for category_dir in sorted(self.coding_style_path.iterdir()):
             if not category_dir.is_dir():
                 continue
             desc_file = category_dir / "DESC.md"
@@ -154,7 +154,7 @@ class FileSystemConnector:
             else:
                 print(f"Warning: Could not load errors of {category_dir.name} as DESC.md (category name), is missing")
                 continue
-            for error_dir in category_dir.iterdir():
+            for error_dir in sorted(category_dir.iterdir()):
                 if not error_dir.is_dir():
                     continue
                 object_file = error_dir / "object.json"
@@ -177,10 +177,10 @@ class FileSystemConnector:
         codes = []
         required_fields = ["name", "description", "type"]
         
-        for category_dir in self.coding_style_path.iterdir():
+        for category_dir in sorted(self.coding_style_path.iterdir()):
             if not category_dir.is_dir():
                 continue
-            for error_dir in category_dir.iterdir():
+            for error_dir in sorted(category_dir.iterdir()):
                 if not error_dir.is_dir():
                     continue
                 object_file = error_dir / "object.json"
@@ -210,10 +210,10 @@ class FileSystemConnector:
     def get_all_project_codes(self) -> list:
         codes = []
 
-        for module_dir in self.projects_path.iterdir():
+        for module_dir in sorted(self.projects_path.iterdir()):
             if not module_dir.is_dir():
                 continue
-            for project_dir in module_dir.iterdir():
+            for project_dir in sorted(module_dir.iterdir()):
                 if not project_dir.is_dir():
                     continue
                 examples_dir = project_dir / "examples"
