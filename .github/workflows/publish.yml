@@ -1,30 +1,21 @@
-name: Database
+name: Publish database
 
 on:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency: publish
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 build.py
-
   publish:
-    needs: check
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    concurrency: publish
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
-      - run: python3 build.py data.json
+      - name: Load and check the database
+        run: python3 build.py data.json
       - name: Push data.json on the data branch
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
