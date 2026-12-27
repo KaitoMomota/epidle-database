@@ -18,7 +18,10 @@ class FileSystemConnector:
 
     def load_json(self, filepath: Path) -> dict:
         with open(filepath, 'r', encoding='utf-8') as f:
-            return json.load(f)
+            try:
+                return json.load(f)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"{filepath.relative_to(self.base_path).as_posix()} is not valid JSON: {error}")
 
     def read_promos(self, data: dict, name: str) -> dict:
         promos = {
