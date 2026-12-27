@@ -1,25 +1,25 @@
-int compute(void)
+void print_help(void)
 {
-    int a = 0;
-    int b = 1;
-    int c = 2;
-    int d = 3;
-    int e = 4;
-    int f = 5;
-    int g = 6;
-    int h = 7;
-    int i = 8;
-    int j = 9;
-    int k = 10;
-    int l = 11;
-    int m = 12;
-    int n = 13;
-    int o = 14;
-    int p = 15;
-    int q = 16;
-    int r = 17;
-    int s = 18;
-    int t = 19;
-
-    return (a + b + c + d + e);
+    my_putstr("USAGE\n");
+    my_putstr("    ./my_rpg [OPTION]\n");
+    my_putstr("\n");
+    my_putstr("OPTIONS\n");
+    my_putstr("    -h    print this help\n");
+    my_putstr("    -l    load the last save\n");
+    my_putstr("    -d    enable debug mode\n");
+    my_putstr("\n");
+    my_putstr("CONTROLS\n");
+    my_putstr("    Z     move up\n");
+    my_putstr("    S     move down\n");
+    my_putstr("    Q     move left\n");
+    my_putstr("    D     move right\n");
+    my_putstr("    E     talk to a character\n");
+    my_putstr("    I     open the inventory\n");
+    my_putstr("    M     open the map\n");
+    my_putstr("    ESC   pause the game\n");
+    my_putstr("\n");
+    my_putstr("RULES\n");
+    my_putstr("    Find the key.\n");
+    my_putstr("    Beat the boss.\n");
+    my_putstr("    Do not die.\n");
 }

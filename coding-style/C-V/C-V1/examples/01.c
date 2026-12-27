@@ -1,7 +1,7 @@
-int process(void)
+int get_square(int nb)
 {
     int TmpValue;
 
-    TmpValue = 42;
+    TmpValue = nb * nb;
     return (TmpValue);
 }
