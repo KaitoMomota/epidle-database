@@ -2,10 +2,10 @@
 
 A project must be created under its module folder (for the database to be well structured).
 
-If you need to create a module, you are free to choose the folder name, as it is not used by the DataLoader.
+If you need to create a module, you are free to choose the folder name.
 However, you MUST add a `DESC.md` file inside that folder containing the real name of the module (which will be displayed on the website).
 
-Start by creating a folder for the project under that module folder. The folder name does not matter and only serves to make the database more readable, so feel free to use a meaningful name.
+Start by creating a folder for the project under that module folder. Name it after the project (e.g., `MyHunter`).
 
 Inside that folder, you MUST have an `object.json` file containing:
 - `name`: the name of the project

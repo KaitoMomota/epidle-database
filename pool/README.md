@@ -6,7 +6,7 @@ A pool day must be created under its pool folder.
 
 If you need to add a new pool, you are free to choose the folder name, as it is not used by the DataLoader.
 
-Start by creating a folder for the pool day under its respective pool folder. The folder name does not matter and only serves to make the database more readable, so feel free to use a meaningful name.
+Start by creating a folder for the pool day under its respective pool folder. Name it after the day (e.g., `Day-1`).
 
 Inside that folder, you MUST have an `object.json` file containing:
 - `name`: the name of the pool day (found in the subject)
