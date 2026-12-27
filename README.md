@@ -8,8 +8,10 @@ Every project, pool day and coding style error in the game comes from here.
 
 1. Fork this repo
 2. Add or fix something
-3. Run `python build.py` to check your work
-4. Open a pull request
+3. Run `python build.py`. If you see `Some things need a fix`, or any other error, fix it and run it again
+4. Open a pull request. The same check runs on it, so it must be green
+
+`Promos to complete` is not an error.
 
 Once it's merged, it's in the game after midnight (Paris time).
 
