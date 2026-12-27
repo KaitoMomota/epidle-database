@@ -38,7 +38,7 @@ A promo is the year it graduates, written as a number (e.g., `2028`).
 }
 ```
 
-If you see a `"?"` and you know the answer, please replace it! `main.py` lists everything left to complete.
+If you see a `"?"` and you know the answer, please replace it! `python build.py` lists everything left to complete.
 
 # **Epidle pool day's functions** ✨
 

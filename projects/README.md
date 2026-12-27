@@ -37,14 +37,14 @@ A promo is the year it graduates, written as a number (e.g., `2028`).
 }
 ```
 
-If you see a `"?"` and you know the answer, please replace it! `main.py` lists everything left to complete.
+If you see a `"?"` and you know the answer, please replace it! `python build.py` lists everything left to complete.
 
 # **Epidle project's code** ✨
 
 ## What's an **Epidle project's code**?
 
 The fourth challenge of Epidle is to guess which project a given code belongs to.
-The code must be explicit enough for the player to identify the project clearly, and consist of only one function/method.
+The code must be explicit enough for the player to identify the project clearly, and consist of only one function/method (30 lines max). It must not contain the name of the project.
 
 Note that:
 - A project can have multiple codes representing it

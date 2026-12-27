@@ -1,21 +1,51 @@
-# What is this repository ?
+# Epidle
 
-This repository is **epidle_db**, the official database used by Epidle.
+This is the database of **[epidle.eu](https://epidle.eu)**, a daily guessing game about Epitech.
 
-It has been made public to allow contributions and help improve the database.
+Every project, pool day and coding style error in the game comes from here.
 
-Every night at midnight (Paris time), Epidle loads the latest version of this repository, so your contributions will be reflected on the website the next day.
+## How to contribute
 
-Feel free to contribute by adding new projects, pool days, coding style errors, coding style error codes, project codes, or any other content that could make Epidle better.
+1. Fork this repo
+2. Add or fix something
+3. Run `python build.py` to check your work
+4. Open a pull request
 
-# How to contribute ?
+Once it's merged, it's in the game after midnight (Paris time).
 
-To contribute to this repository:
+## What you can do
 
-- **Read the README files** present in the different folders to understand the structure and requirements
-- **Create a Pull Request (PR)** with your additions or modifications
-- **Run `main.py`** and verify that there are no warnings and everything works correctly
-    - It is the same code that Epidle uses behind the scenes to load the database
-    - Make sure all your data is properly formatted and loads without errors
-    - Pull Requests are checked the same way, and nothing is published if there is a warning
+| I want to add | Where | Help |
+| --- | --- | --- |
+| A project, or a code from a project | `projects/` | [Guide](projects/README.md) |
+| A pool day, or its functions | `pool/` | [Guide](pool/README.md) |
+| A coding style error, or a code with one | `coding-style/` | [Guide](coding-style/README.md) |
 
+### The easy one: fill in the years
+
+Projects change every year, and we don't know who had what. Look for the `"?"` in the `object.json` files:
+
+```json
+"first_promo": "?",
+"last_promo": "?"
+```
+
+Replace them with the first and last promo that had the project:
+
+```json
+"first_promo": 2026,
+"last_promo": "now"
+```
+
+`"now"` means the project still exists. If you're not sure, leave the `"?"`.
+
+## Rules for codes
+
+- One function, 30 lines max
+- `.c` or `.cpp` files only
+- Project code: don't write the name of the project in it
+- Coding style code: only one error, not two
+
+## Found a mistake?
+
+Fix it in a pull request, or [open an issue](https://github.com/KaitoMomota/epidle-database/issues).

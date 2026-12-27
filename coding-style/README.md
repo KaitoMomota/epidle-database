@@ -10,7 +10,7 @@ Start by creating a folder for the coding style error under its respective categ
 Inside that folder, you MUST have an `object.json` file containing:
 - `name`: the name of the error
 - `description`: the official description of the error
-- `type`: the type error of the coding style (INFO, MINOR, MAJOR)
+- `type`: the type error of the coding style (INFO, MINOR, MAJOR, FATAL)
 
 And there you go, you just created an **Epidle coding style error**, it's that easy! 😎
 
@@ -19,7 +19,7 @@ And there you go, you just created an **Epidle coding style error**, it's that e
 ## What's an **Epidle coding style's code**?
 
 The third challenge of Epidle is to identify which coding style is present in a given code.
-The code must only have one single coding style, and consist of only one function/method.
+The code must only have one single coding style, and consist of only one function/method (30 lines max).
 
 Note that:
 - A coding style can have multiple codes representing it
