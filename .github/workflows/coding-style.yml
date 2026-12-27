@@ -1,0 +1,32 @@
+name: Check coding styles
+
+on:
+  push:
+    paths: &paths
+      - coding-style/**
+      - "!**.md"
+      - check_styles.py
+      - .github/workflows/coding-style.yml
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 10
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Epitech's checker
+        run: |
+          apt-get update -q
+          apt-get install -yq --no-install-recommends ca-certificates libc6-dev software-properties-common
+          add-apt-repository -y ppa:epitech/ppa
+          apt-get install -yq --no-install-recommends banana-coding-style-checker
+      - name: Check the codes
+        run: python3 check_styles.py /usr/lib/epiclang/plugins/epitech-plugin-banana.so
