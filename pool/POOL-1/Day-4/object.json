@@ -1,5 +1,7 @@
 {
   "name": "Pointers",
   "number": 4,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

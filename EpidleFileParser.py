@@ -7,6 +7,7 @@ class FileSystemConnector:
         self.projects_path = self.base_path / "projects"
         self.coding_style_path = self.base_path / "coding-style"
         self.pool_path = self.base_path / "pool"
+        self.unknown_promos = set()
         
         if not self.projects_path.exists():
             raise FileNotFoundError(f"Projects directory not found: {self.projects_path}")
@@ -18,6 +19,22 @@ class FileSystemConnector:
     def load_json(self, filepath: Path) -> dict:
         with open(filepath, 'r', encoding='utf-8') as f:
             return json.load(f)
+
+    def read_promos(self, data: dict, name: str) -> dict:
+        promos = {
+            'first_promo': data.pop('first_promo', '?'),
+            'last_promo': data.pop('last_promo', '?')
+        }
+        for field, promo in promos.items():
+            if type(promo) is int and 2000 <= promo <= 2100:
+                data[field] = promo
+            elif promo != '?' and not (field == 'last_promo' and promo == 'now'):
+                print(f"Warning: {field} of {name} should be a year like 2028 or '?', not {promo!r}")
+        if data.get('first_promo', 0) > data.get('last_promo', 9999):
+            print(f"Warning: first_promo of {name} is after its last_promo")
+        if '?' in promos.values():
+            self.unknown_promos.add(name)
+        return data
 
     def get_all_projects(self) -> list:
         projects = []
@@ -51,7 +68,7 @@ class FileSystemConnector:
                     if isValid:
                         project_data['id'] = f"{module_name}/{project_dir.name}"
                         project_data['module'] = module_type
-                        projects.append(project_data)
+                        projects.append(self.read_promos(project_data, project_data['name']))
                 else:
                     print(f"Warning: Could not load project on {project_dir.name} as 'object.json' is missing")
                     continue
@@ -86,7 +103,7 @@ class FileSystemConnector:
                         isValid = False
                 if isValid:
                     day_data['id'] = f"{day_data['language']}/{day_dir.name}"
-                    days.append(day_data)
+                    days.append(self.read_promos(day_data, day_data['id']))
         days.sort(key=lambda d: (language_order.get(d['language'], 999), d['number']))
         return days
     

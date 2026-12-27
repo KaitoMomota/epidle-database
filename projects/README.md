@@ -11,8 +11,33 @@ Inside that folder, you MUST have an `object.json` file containing:
 - `name`: the name of the project
 - `emoji`: emoji(s) describing the project (used in Epidle's first challenge 'Guess the project by the emoji')
 - `semester`: the semester when the project takes place (given as a hint in the first challenge after a few wrong answers)
+- `first_promo`: the first promo that had this project (see below)
+- `last_promo`: the last promo that had this project (see below)
 
 And there you go, you just created an **Epidle project**, it's that easy! 😎
+
+## Which promos had this project?
+
+Projects and pool days change every year, so Epidle only gives players what their promo had.
+A promo is the year it graduates, written as a number (e.g., `2028`).
+
+| Value | Meaning |
+| --- | --- |
+| `2028` | the first or last promo that had it |
+| `"now"` | it still exists (only for `last_promo`) |
+| `"?"` | nobody knows yet, so every promo can get it |
+
+```json
+{
+  "name": "My Project",
+  "emoji": "🧠🏁💨🏎️",
+  "semester": "2",
+  "first_promo": 2026,
+  "last_promo": "now"
+}
+```
+
+If you see a `"?"` and you know the answer, please replace it! `main.py` lists everything left to complete.
 
 # **Epidle project's code** ✨
 

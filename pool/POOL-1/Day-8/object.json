@@ -1,5 +1,7 @@
 {
   "name": "Compilation, Allocation",
   "number": 8,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

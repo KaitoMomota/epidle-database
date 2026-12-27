@@ -1,5 +1,7 @@
 {
   "name": "A gentle introduction to Functional Programming",
   "number": 1,
-  "language": "Haskell"
+  "language": "Haskell",
+  "first_promo": "?",
+  "last_promo": "?"
 }

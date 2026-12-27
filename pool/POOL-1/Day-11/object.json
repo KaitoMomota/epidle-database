@@ -1,5 +1,7 @@
 {
   "name": "Linked Lists",
   "number": 11,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

@@ -1,5 +1,7 @@
 {
   "name": "Shell Language",
   "number": 2,
-  "language": "Shell"
+  "language": "Shell",
+  "first_promo": "?",
+  "last_promo": "?"
 }

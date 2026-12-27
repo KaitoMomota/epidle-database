@@ -23,3 +23,4 @@ if __name__ == "__main__":
     with open(result_dir / "project-codes.json", 'w', encoding='utf-8') as f:
         json.dump(dl.get_project_codes(), f, indent=4, ensure_ascii=False)
     print("Files created in result.")
+    print(f"Promos to complete ({len(dl.fs.unknown_promos)}): {', '.join(sorted(dl.fs.unknown_promos))}")

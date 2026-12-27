@@ -1,5 +1,7 @@
 {
   "name": "First C Programming",
   "number": 3,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

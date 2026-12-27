@@ -1,5 +1,7 @@
 {
   "name": "File Descriptors",
   "number": 12,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

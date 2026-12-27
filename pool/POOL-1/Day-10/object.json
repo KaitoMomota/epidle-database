@@ -1,5 +1,7 @@
 {
   "name": "Makefile and Do-ops",
   "number": 10,
-  "language": "C"
+  "language": "C",
+  "first_promo": "?",
+  "last_promo": "?"
 }

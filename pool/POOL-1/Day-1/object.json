@@ -1,5 +1,7 @@
 {
   "name": "Unix Environments",
   "number": 1,
-  "language": "Shell"
+  "language": "Shell",
+  "first_promo": "?",
+  "last_promo": "?"
 }
