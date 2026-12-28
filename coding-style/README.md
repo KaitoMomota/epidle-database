@@ -30,7 +30,7 @@ Note that:
 **Epidle coding style's codes** are stored in the `examples` folder of their respective error folder.
 If no `examples` folder exists, create one.
 
-Inside that folder, you can create a `.c` or `.cpp` file.
+Inside that folder, you can create a `.c` file.
 Each file represents one **Epidle coding style's code** that can appear during the third challenge.
 
 Your pull request runs Epitech's official checker on it, and fails if it finds another error.

@@ -44,7 +44,7 @@ Replace them with the first and last promo that had the project:
 ## Rules for codes
 
 - One function, 30 lines max
-- `.c` or `.cpp` files only
+- `.c` or `.cpp` files only, and just `.c` for coding style
 - Project code: don't write the name of the project in it
 - Coding style code: only one error, not two
 

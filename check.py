@@ -49,6 +49,7 @@ def find_problems(root: Path, data: dict) -> list:
             problems.append(f"{name}: a code is longer than {MAX_LINES} lines")
 
     for file in sorted(root.glob("*/*/*/examples/*")):
-        if file.suffix not in [".c", ".cpp"]:
-            problems.append(f"{file.relative_to(root).as_posix()}: only .c and .cpp files are allowed")
+        allowed = [".c"] if file.is_relative_to(root / "coding-style") else [".c", ".cpp"]
+        if file.suffix not in allowed:
+            problems.append(f"{file.relative_to(root).as_posix()}: only {' and '.join(allowed)} files are allowed here")
     return problems

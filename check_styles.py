@@ -63,8 +63,6 @@ def read_code(plugin: str, code: Path) -> str:
 
 
 def check(plugin: str, code: Path, rule: str) -> tuple:
-    if code.suffix != ".c":
-        return [], "the checker only reads C"
     report = read_code(plugin, code)
     faults = {(int(line), message, name) for file, line, message, name in FAULT.findall(report) if file == code.as_posix()}
     problems = [(line, f"{message} ({name}), but only {rule} is expected")
@@ -86,7 +84,7 @@ def main() -> int:
     codes = 0
     for file in sorted(Path("coding-style").glob("*/*/object.json")):
         rule = json.loads(file.read_text(encoding="utf-8"))["name"]
-        for code in sorted((file.parent / "examples").glob("*.c*")):
+        for code in sorted((file.parent / "examples").glob("*.c")):
             problems, doubt = check(plugin, code, rule)
             codes += 1
             failed += bool(problems)
