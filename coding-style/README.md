@@ -34,4 +34,3 @@ Inside that folder, you can create a `.c` or `.cpp` file.
 Each file represents one **Epidle coding style's code** that can appear during the third challenge.
 
 Your pull request runs Epitech's official checker on it, and fails if it finds another error.
-If your code uses a type the checker doesn't know, you can add it to `types.h`.
