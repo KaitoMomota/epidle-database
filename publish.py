@@ -30,11 +30,13 @@ def build(commit: str) -> dict | None:
 
 (target / "versions").mkdir(parents=True, exist_ok=True)
 versions = []
-for line in git("log", f"-{VERSIONS_KEPT}", "--first-parent", "--format=%H%x09%cI%x09%s").splitlines():
-    commit, date, title = line.split("\t", 2)
+for line in git("log", f"-{VERSIONS_KEPT}", "--first-parent", "--format=%H%x09%P%x09%cI%x09%s").splitlines():
+    commit, parents, date, title = line.split("\t", 3)
     data = build(commit)
     if data:
-        versions.append({"commit": commit, "date": date, "title": title})
+        source = [commit, *parents.split()[1:]][-1]
+        author = git("show", "-s", "--format=%an", source).strip()
+        versions.append({"commit": commit, "date": date, "author": author, "title": title})
         (target / "versions" / f"{commit}.json").write_text(json.dumps(data), encoding="utf-8")
         if len(versions) == 1:
             (target / "data.json").write_text(json.dumps(data), encoding="utf-8")
