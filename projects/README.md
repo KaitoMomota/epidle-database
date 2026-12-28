@@ -9,7 +9,7 @@ Start by creating a folder for the project under that module folder. Name it aft
 
 Inside that folder, you MUST have an `object.json` file containing:
 - `name`: the name of the project
-- `emoji`: emoji(s) describing the project (used in Epidle's first challenge 'Guess the project by the emoji')
+- `emoji`: exactly 4 emojis describing the project (used in Epidle's first challenge 'Guess the project by the emoji')
 - `semester`: the semester when the project takes place (given as a hint in the first challenge after a few wrong answers)
 - `first_promo`: the first promo that had this project (see below)
 - `last_promo`: the last promo that had this project (see below)

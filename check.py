@@ -5,6 +5,9 @@ from pathlib import Path
 SEMESTERS = [str(number) for number in range(1, 11)] + ["X"]
 TYPES = ["INFO", "MINOR", "MAJOR", "FATAL"]
 MAX_LINES = 30
+EMOJIS = 4
+SYMBOL = r"(?:[0-9#*]\ufe0f?\u20e3|[\U0001f1e6-\U0001f1ff]{2}|[\u00a9\u00ae\u203c-\ufe0e\U0001f000-\U0001f3fa\U0001f400-\U0001faff])[\ufe0f\U0001f3fb-\U0001f3ff]*"
+EMOJI = re.compile(f"{SYMBOL}(?:\u200d{SYMBOL})*")
 
 
 def simplify(text: str) -> str:
@@ -22,6 +25,9 @@ def find_problems(root: Path, data: dict) -> list:
     for project in data["projects"]:
         if project["semester"] not in SEMESTERS:
             problems.append(f"{project['name']}: semester should be \"1\" to \"10\", or \"X\"")
+        count = len(EMOJI.findall(project["emoji"]))
+        if count != EMOJIS:
+            problems.append(f"{project['name']}: the game sees {count} emojis instead of {EMOJIS}, type them again one by one")
     for style in data["styles"]:
         if style["type"] not in TYPES:
             problems.append(f"{style['name']}: type should be one of {', '.join(TYPES)}")
